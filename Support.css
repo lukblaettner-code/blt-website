@@ -1,0 +1,314 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #071b13;
+}
+
+
+.Logo {
+    position: fixed;
+    top: 20px;
+    right: 40px;
+    z-index: 100;
+    cursor: pointer;
+}
+
+.logo-image {
+    display: block;
+    height: 110px;       /* vorher 90px, jetzt nochmal größer */
+    width: auto;
+}
+
+
+
+.Felder {
+    position: absolute;
+    left: 130px;
+    top: 160px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 750px;
+}
+
+.produkt-karte {
+    display: block;                                           /* NEU – nötig, da <a> jetzt statt <div> verwendet wird */
+    text-decoration: none;                                    /* NEU – entfernt Standard-Unterstreichung von Links */
+    color: inherit;                                           /* NEU – verhindert violette/blaue Standard-Linkfarbe */
+    background-color: rgba(7, 27, 19, 0.6);
+    border-radius: 28px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 0 rgba(34, 197, 94, 0);
+}
+
+.produkt-karte:visited,
+.produkt-karte:link {
+    color: inherit;                                           /* NEU – auch "besuchte" Links bleiben in deiner Farbe */
+    text-decoration: none;                                    /* NEU – auch hier Unterstreichung entfernen */
+}
+
+.produkt-karte:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.6);
+}
+
+.produkt-bild {
+    width: 100%;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-image:
+        linear-gradient(rgba(34, 197, 94, 0.35), rgba(7, 27, 19, 0.55));
+}
+
+.produkt-name {
+    margin: 0;
+    padding: 18px;
+    text-align: center;
+    color: #ffffff !important;                                /* NEU – erzwingt Weiß, egal ob besucht oder nicht */
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    text-decoration: none !important;                         /* NEU – entfernt Unterstreichung direkt am Text */
+}
+
+
+
+
+
+
+
+.support-grid {
+    position: absolute;                      /* eigenständig positioniert, unabhängig von nav-box */
+    top: 160px;                               /* Abstand von oben, unter der Navigation */
+    left: 130px;                              /* Abstand von links, wie deine anderen Inhalte */
+    display: grid;                            /* Grid-Layout für die 4 Boxen */
+    grid-template-columns: repeat(2, 1fr);    /* 2 Spalten = 2x2 Anordnung */
+    gap: 30px;                                /* Abstand zwischen den Boxen */
+    width: 900px;                             /* Gesamtbreite des Grids */
+}
+
+.support-box {
+    background: rgba(7, 27, 19, 0.6);         /* gleicher dunkelgrüner Glas-Look wie deine Karten */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 28px;
+    padding: 35px;                            /* großzügiger Innenabstand, da "große" Boxen gewünscht */
+    min-height: 220px;                        /* Mindesthöhe, damit sie wirklich "groß" wirken */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    transition: 0.3s;
+}
+
+.support-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.4);
+}
+
+.support-box h3 {
+    color: #03ff3e;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.support-box p {
+    color: #cfeede;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.feedback-feld {
+    width: 100%;
+    min-height: 70px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    background: rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+    font-size: 14px;
+    resize: vertical;
+    margin-bottom: 15px;
+}
+
+.support-btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #04140c;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.support-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+}
+
+
+
+
+
+
+
+
+
+
+
+.ueberschrift {
+    color:#03ff3e;
+    font-size: 23px;
+    font-weight:bold;
+    cursor: pointer;
+}
+.ueberschrift2 {
+    color:#03ff3e;
+    font-size: 23px;
+    font-weight:bold;
+    cursor: pointer;
+}
+
+.ueberschrift3 {
+    color:#03ff3e;
+    font-size: 23px;
+    font-weight:bold;
+    cursor: pointer;
+}
+.ueberschrift4 {
+    color:#03ff3e;
+    font-size: 23px;
+    font-weight:bold;
+    cursor: pointer;
+}
+.ueberschrift5 {
+    color:#03ff3e;
+    font-size: 23px;
+    font-weight:bold;
+    cursor: pointer;
+}
+
+
+.nav-box {
+    position: fixed;
+    top: 25px;                                    /* etwas mehr Abstand vom oberen Rand */
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;                          /* zentriert die Punkte vertikal sauber */
+    gap: 60px;                                     /* mehr Abstand zwischen den Punkten wegen größerer Schrift */
+    padding: 18px 30px;                            /* deutlich mehr Innenabstand = größerer Kasten */
+    background: rgba(7, 27, 19, 0.6);              /* etwas kräftiger als vorher für mehr Kontrast */
+    backdrop-filter: blur(16px);                   /* stärkerer Blur-Effekt für edleren Glas-Look */
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(34, 197, 94, 0.3);      /* dezenter grüner Rand */
+    border-radius: 60px;                           /* etwas größerer Radius, passt zur größeren Box */
+    box-shadow: 
+        0 10px 40px rgba(0, 0, 0, 0.35),           /* normaler Schlagschatten für Tiefe */
+        0 0 25px rgba(34, 197, 94, 0.15);          /* zusätzliches, sehr dezentes grünes Glühen */
+    z-index: 100;
+}
+
+
+
+.ueberschrift,
+.ueberschrift2,
+.ueberschrift3,
+.ueberschrift4,
+.ueberschrift5 {
+    color: #03ff3e;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;                              /* sanfter Übergang für den Hover-Effekt */
+}
+
+.ueberschrift:hover,
+.ueberschrift2:hover,
+.ueberschrift3:hover,
+.ueberschrift4:hover,
+.ueberschrift5:hover {
+    color: #ffffff;                                 /* wird beim Hover weiß statt grün */
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.9);   /* leuchtet grün auf beim Hover */
+    transform: scale(1.08);                         /* wird leicht größer beim Hover */
+}
+
+
+
+
+
+
+
+
+
+.dropdown-wrapper {
+    position: relative;        /* Bezugspunkt für das Dropdown */
+}
+
+.more-trigger {
+    display: flex;              /* Text + Pfeil nebeneinander */
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;        /* kein Zeilenumbruch */
+}
+
+.arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;   /* sanfte Drehung */
+}
+
+.dropdown-menu {
+    display: none;              /* erst sichtbar nach Klick */
+    position: absolute;
+    top: 55px;                  /* Abstand unter "More" */
+    left: 50%;
+    transform: translateX(-50%); /* zentriert */
+    min-width: 200px;
+    background: rgba(7, 27, 19, 0.75);   /* Glas-Look */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 20px;
+    padding: 12px;
+    flex-direction: column;      /* Einträge untereinander */
+    gap: 6px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    z-index: 200;                /* liegt über allem */
+}
+
+.dropdown-menu.offen {
+    display: flex;               /* macht Menü sichtbar */
+}
+
+.dropdown-menu a {
+    color: #e6fff0;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 10px 16px;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.dropdown-menu a:hover {
+    background: rgba(34, 197, 94, 0.25);   /* Hover-Highlight */
+    color: #ffffff;
+    padding-left: 22px;                     /* leichter Rutsch-Effekt */
+}
+
+
+
+
+
+

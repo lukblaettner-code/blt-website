@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog</title>
+    <link rel="stylesheet" href="changelog.css">
+</head>
+<body>
+
+    <canvas id="bg"></canvas>
+
+    <div class="Logo">
+        <img src="blt-logo.png" alt="Blt Logo" class="logo-image">
+    </div>
+
+    <div class="nav-box">
+
+        <div class="ueberschrift">
+            <div onclick="location.href='hauptmenu.html'">Home</div>
+        </div>
+
+        <div class="ueberschrift2">
+            <div onclick="location.href='Games.html'">Games</div>
+        </div>
+
+        <div class="ueberschrift3">
+            <div onclick="location.href='Online-Dienste.html'">Online-Dienste</div>
+        </div>
+
+        <div class="ueberschrift4">
+            <div onclick="location.href='Support.html'">Support</div>
+        </div>
+
+        <div class="ueberschrift5 dropdown-wrapper">
+            <div onclick="toggleDropdown()" class="more-trigger">
+                More <span class="arrow" id="dropdownArrow">▾</span>
+            </div>
+            <div class="dropdown-menu" id="moreDropdown">
+                <a href="ueber-die-seite.html">Über die Seite</a>
+                <a href="changelog.html">Changelog</a>
+                <a href="social.html">Social & Kontakt</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="changelog-wrapper">
+        <h1 class="changelog-title">Changelog</h1>
+
+        <div class="changelog-box">
+
+            <div class="changelog-entry">
+                <span class="changelog-tag">Online-Dienste</span>
+                <span class="changelog-date">26.11.2026 · 13:00 Uhr</span>
+                <p class="changelog-text">Suchfunktion mit Live-Vorschlägen hinzugefügt.</p>
+            </div>
+
+            <div class="changelog-entry">
+                <span class="changelog-tag">Navigation</span>
+                <span class="changelog-date">22.11.2026 · 18:40 Uhr</span>
+                <p class="changelog-text">Dropdown-Menü "More" eingebaut.</p>
+            </div>
+
+            <div class="changelog-entry">
+                <span class="changelog-tag">Support</span>
+                <span class="changelog-date">18.11.2026 · 09:15 Uhr</span>
+                <p class="changelog-text">4 neue Boxen: Website Manager, Feedback, Discord, Weitere Infos.</p>
+            </div>
+
+            <div class="changelog-entry">
+                <span class="changelog-tag">Design</span>
+                <span class="changelog-date">15.11.2026 · 20:05 Uhr</span>
+                <p class="changelog-text">Logo und Glas-Navigation im neuen Grün-Theme eingeführt.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/xmas-effect.js" defer></script>
+
+    <script>
+    const cv = document.getElementById('bg');
+    const ctx = cv.getContext('2d');
+    let w, h, t = 0;
+
+    const blobs = [
+      { x:.15, y:.3,  r:.5,  c:'52,168,104' },
+      { x:.3,  y:.85, r:.45, c:'40,140,86' },
+      { x:.6,  y:.5,  r:.55, c:'23,77,48' },
+      { x:.85, y:.75, r:.4,  c:'11,37,25' }
+    ];
+
+    const parts = Array.from({length:40}, () => ({
+      x: Math.random(), y: Math.random(),
+      s: Math.random()*2+1, sp: Math.random()*.3+.1
+    }));
+
+    function resize(){ w = cv.width = innerWidth; h = cv.height = innerHeight; }
+    resize(); addEventListener('resize', resize);
+
+    function draw(){
+      t += 0.006;
+      ctx.fillStyle = '#071b13';
+      ctx.fillRect(0, 0, w, h);
+
+      blobs.forEach((b, i) => {
+        const x = (b.x + Math.sin(t+i)*.05) * w;
+        const y = (b.y + Math.cos(t+i)*.05) * h;
+        const r = b.r * Math.max(w, h);
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${b.c},0.55)`);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+      });
+
+      ctx.fillStyle = 'rgba(124,242,176,.8)';
+      parts.forEach(p => {
+        p.y -= p.sp * 0.002;
+        if (p.y < 0) p.y = 1;
+        ctx.beginPath();
+        ctx.arc(p.x*w, p.y*h, p.s, 0, 7);
+        ctx.fill();
+      });
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+    </script>
+
+    <script src="more script.js"></script>
+
+</body>
+</html>

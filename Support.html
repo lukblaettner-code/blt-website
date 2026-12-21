@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support</title>
+    <link rel="stylesheet" href="Support.css">
+</head>
+<body>
+
+    <canvas id="bg"></canvas>
+
+    <div class="Logo">
+        <img src="blt-logo.png" alt="Blt Logo" class="logo-image">
+    </div>
+
+    <div class="nav-box">
+
+        <div class="ueberschrift">
+            <div onclick="location.href='hauptmenu.html'">Home</div>
+        </div>
+
+        <div class="ueberschrift2">
+            <div onclick="location.href='Games.html'">Games</div>
+        </div>
+
+        <div class="ueberschrift3">
+            <div onclick="location.href='Online-Dienste.html'">Online-Dienste</div>
+        </div>
+
+        <div class="ueberschrift4">
+            <div onclick="location.href='Support.html'">Support</div>
+        </div>
+
+        <div class="ueberschrift5 dropdown-wrapper">
+            <div onclick="toggleDropdown()" class="more-trigger">
+                More <span class="arrow" id="dropdownArrow">▾</span>
+            </div>
+
+            <div class="dropdown-menu" id="moreDropdown">
+                <a href="ueber-die-seite.html">Über die Seite</a>
+                <a href="changelog.html">Changelog</a>
+                <a href="social.html">Social & Kontakt</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="support-grid">
+
+        <div class="support-box">
+            <h3>Website Manager</h3>
+            <p>Luk</p>
+        </div>
+
+        <div class="support-box">
+            <h3>Feedback</h3>
+            <p>Hast du Anregungen oder Fehler gefunden? Schreib uns!</p>
+            <textarea class="feedback-feld" placeholder="Dein Feedback..."></textarea>
+            <button class="support-btn">Absenden</button>
+        </div>
+
+        <div class="support-box">
+            <h3>Discord Community</h3>
+            <p>Tritt unserem Discord-Server bei und chatte mit uns.</p>
+            <a href="https://discord.gg/DEIN-INVITE-CODE" target="_blank" rel="noopener noreferrer" class="support-btn">
+                Zu Discord
+            </a>
+        </div>
+
+        <div class="support-box">
+            <h3>Weitere Infos</h3>
+            <p>Hier kommt noch Inhalt hin.</p>
+        </div>
+
+    </div>
+
+    <!-- XMAS-EFFEKT: diese Zeile auskommentieren = Effekt auf dieser Seite aus -->
+    <script src="js/xmas-effect.js" defer></script>
+
+    <script src=" more script.js"></script>
+
+</body>
+</html>
